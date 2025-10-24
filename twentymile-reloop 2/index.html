@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Twenty Mile — Reloop</title>
+    <script type="module" src="/src/main.jsx"></script>
+    <style>
+      @font-face { font-family: Georgia, 'Times New Roman', serif; }
+      html, body { margin:0; height:100%; background:#000; color:#fff; }
+      .grain::before{
+        content:''; position:fixed; inset:0; pointer-events:none;
+        background:
+          radial-gradient(ellipse at center, rgba(255,255,255,.06), rgba(0,0,0,0) 60%),
+          linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+        background-size: 100% 100%, 8px 8px, 8px 8px;
+        mix-blend-mode: screen;
+      }
+      .fadein { animation: fadeIn .7s ease forwards; opacity:0 }
+      @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+      .ui-btn {
+        padding: .5rem .75rem; border-radius: 999px; border:1px solid rgba(255,255,255,.1);
+        background: rgba(255,255,255,.1); backdrop-filter: blur(6px); color:#fff;
+      }
+      .ui-btn:hover { background: rgba(255,255,255,.15); }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; }
+      .serif { font-family: Georgia, 'Times New Roman', serif; }
+      .small { font-size: 12px; letter-spacing: .25em; text-transform: uppercase; color:#aaa }
+      .container { max-width: 64rem; margin: 0 auto; padding: 1.5rem; text-align:center; }
+      .title { margin-bottom: 1.5rem; }
+      .verse { font-size: clamp(1.5rem, 3vw + 1rem, 2.5rem); line-height: 1.4; }
+      .meta { margin-top: 1rem; display:flex; gap:.75rem; justify-content:center; color:#aaa; font-size: 12px; }
+      .controls { margin-top: .75rem; display:flex; gap:.5rem; justify-content:center; }
+    </style>
+  </head>
+  <body class="grain">
+    <div id="root"></div>
+  </body>
+</html>
